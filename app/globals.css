@@ -51,3 +51,26 @@ button { color: inherit; }
 @media (max-width:520px){.topbar{height:64px;padding:0 12px}.brand small{display:none}.theme-trigger{padding:0 10px}.workspace{height:calc(100vh - 64px)}.theme-panel{top:64px}.document{padding:34px 22px}.document h1{font-size:42px;margin-top:40px}.doc-meta span:last-child{display:none}.doc-actions{align-items:flex-start;flex-direction:column;gap:16px}.theme-card{grid-template-columns:88px 1fr 20px}}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep document themes expressive; quiet the surrounding editing chrome. */
+.brand small, .saved, .panel-heading p, .panel-intro, .theme-info small,
+.theme-info em, .panel-footer, .page-count { color: #546174; }
+.brand small, .panel-heading p, .theme-info small, .panel-footer {
+  text-transform: none; letter-spacing: 0; font-size: .75rem;
+}
+.panel-intro { font-size: .875rem; line-height: 1.5; }
+.theme-info b { font-size: .875rem; }
+.theme-info em { font-size: .75rem; line-height: 1.4; }
+.status-dot, .theme-card.selected { box-shadow: none; }
+.theme-card { border-radius: 8px; }
+.theme-card:hover { transform: none; }
+.family-tabs button { min-height: 40px; border-radius: 6px; font-size: .75rem; }
+.icon-button, .theme-trigger, .panel-heading button, .rail-button { min-height: 44px; }
+:where(button, a):focus-visible { outline: 3px solid #345a93; outline-offset: 3px; }
+.theme-card:focus-visible { outline-offset: -3px; }
+.theme-card { grid-template-columns: 100px minmax(0, 1fr) 22px; }
+@media (max-width: 520px) {
+  .theme-card { grid-template-columns: 88px minmax(0, 1fr) 20px; gap: 9px; }
+  .family-tabs button { min-height: 44px; }
+  .theme-info em { overflow-wrap: anywhere; }
+}
